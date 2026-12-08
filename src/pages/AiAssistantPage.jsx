@@ -12,7 +12,6 @@ import {
   Trash2,
 } from 'lucide-react';
 import Container from '../components/common/Container';
-import SectionHeading from '../components/common/SectionHeading';
 import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
 import { getAllProducts } from '../services/productService';
@@ -53,6 +52,7 @@ export default function AiAssistantPage() {
   const [lastFailedPrompt, setLastFailedPrompt] = useState('');
   const [addedId, setAddedId] = useState(null);
   const messagesEndRef = useRef(null);
+  const textareaRef = useRef(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -76,6 +76,9 @@ export default function AiAssistantPage() {
 
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+    }
     setErrorMsg('');
     setLastFailedPrompt('');
     setLoading(true);
@@ -108,6 +111,20 @@ export default function AiAssistantPage() {
     sendMessage(input);
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage(input);
+    }
+  };
+
+  const handleInputChange = (e) => {
+    setInput(e.target.value);
+    const el = e.target;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+  };
+
   const handleClear = () => {
     setMessages([]);
     setErrorMsg('');
@@ -125,10 +142,11 @@ export default function AiAssistantPage() {
   const suggestions = isKm ? SUGGESTED_PROMPTS_KM : SUGGESTED_PROMPTS_EN;
 
   return (
-    <section className="bg-surface py-10 transition-colors duration-200 sm:py-14 lg:py-16">
+    <section className="bg-surface py-5 transition-colors duration-200 sm:py-8 lg:py-10">
       <Container>
         <div className="mx-auto max-w-4xl">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          {/* Compact Page Header */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <Badge tone="silver">{t('assistantPage.demoBadge')}</Badge>
             {messages.length > 0 && (
               <button
@@ -142,24 +160,25 @@ export default function AiAssistantPage() {
             )}
           </div>
 
-          <div className="mt-4">
-            <SectionHeading
-              eyebrow={t('assistantPage.eyebrow')}
-              title={t('assistantPage.title')}
-              subtitle={t('assistantPage.subtitle')}
-            />
+          <div className="mt-3">
+            <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+              {t('assistantPage.title')}
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-ink-muted sm:text-sm">
+              {t('assistantPage.subtitle')}
+            </p>
           </div>
 
-          {/* Chat Container */}
-          <div className="mt-8 flex flex-col overflow-hidden rounded-3xl border border-line bg-surface-secondary">
+          {/* Responsive Chat Container (uses dvh for mobile keyboard safety) */}
+          <div className="mt-5 flex min-h-[60dvh] max-h-[75dvh] flex-col overflow-hidden rounded-2xl border border-line bg-surface-secondary sm:rounded-3xl">
             {/* Messages Feed */}
-            <div className="flex-1 space-y-5 p-5 sm:p-7 min-h-[360px] max-h-[600px] overflow-y-auto">
+            <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:space-y-5 sm:p-6">
               {/* Welcome Bubble */}
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-2.5 sm:gap-3">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-btn-primary text-btn-primary-ink">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div className="max-w-[85%] rounded-2xl rounded-tl-xs border border-line bg-surface-card px-4 py-3 text-sm leading-relaxed text-ink">
+                <div className="max-w-[88%] break-words rounded-2xl rounded-tl-xs border border-line bg-surface-card px-4 py-3 text-sm leading-relaxed text-ink sm:max-w-[80%]">
                   {t('assistantPage.welcomeMessage')}
                 </div>
               </div>
@@ -173,9 +192,9 @@ export default function AiAssistantPage() {
                     className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                   >
                     <div
-                      className={`flex items-start gap-3 ${
+                      className={`flex items-start gap-2.5 sm:gap-3 ${
                         isUser ? 'flex-row-reverse' : ''
-                      } max-w-[92%] sm:max-w-[85%]`}
+                      } max-w-[90%] sm:max-w-[80%]`}
                     >
                       {!isUser && (
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-btn-primary text-btn-primary-ink">
@@ -183,7 +202,7 @@ export default function AiAssistantPage() {
                         </span>
                       )}
                       <div
-                        className={`rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
+                        className={`min-w-0 break-words rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
                           isUser
                             ? 'rounded-tr-xs bg-btn-primary text-btn-primary-ink'
                             : 'rounded-tl-xs border border-line bg-surface-card text-ink'
@@ -195,7 +214,7 @@ export default function AiAssistantPage() {
 
                     {/* Trusted Catalog Cards for Verified AI Product IDs */}
                     {!isUser && msg.recommendedProducts?.length > 0 && (
-                      <div className="mt-3 grid w-full gap-3 pl-0 sm:grid-cols-2 sm:pl-11">
+                      <div className="mt-3 grid w-full grid-cols-1 gap-3 pl-0 sm:grid-cols-2 sm:pl-11">
                         {msg.recommendedProducts.map((rec) => {
                           const product = catalogById.get(rec.productId);
                           if (!product) return null;
@@ -210,7 +229,7 @@ export default function AiAssistantPage() {
                               <div className="flex gap-3">
                                 <Link
                                   to={`/products/${product.slug}`}
-                                  className="h-18 w-18 shrink-0 overflow-hidden rounded-xl bg-surface-secondary"
+                                  className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-surface-secondary sm:h-18 sm:w-18"
                                 >
                                   <img
                                     src={product.image}
@@ -219,7 +238,7 @@ export default function AiAssistantPage() {
                                   />
                                 </Link>
                                 <div className="min-w-0 flex-1">
-                                  <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                                  <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
                                     {t(`categories.items.${product.category}.name`)}
                                   </p>
                                   <Link to={`/products/${product.slug}`}>
@@ -236,7 +255,7 @@ export default function AiAssistantPage() {
                                 </div>
                               </div>
 
-                              <p className="mt-2.5 text-xs leading-relaxed text-ink-muted">
+                              <p className="mt-2.5 break-words text-xs leading-relaxed text-ink-muted">
                                 {rec.reason}
                               </p>
 
@@ -280,7 +299,7 @@ export default function AiAssistantPage() {
 
               {/* Loading Indicator */}
               {loading && (
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-2.5 sm:gap-3">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-btn-primary text-btn-primary-ink">
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -294,7 +313,7 @@ export default function AiAssistantPage() {
               {/* Error & Retry State */}
               {errorMsg && (
                 <div className="flex flex-col gap-3 rounded-2xl border border-red-400/40 bg-surface-card p-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-start gap-2.5 text-xs text-ink">
+                  <div className="flex items-start gap-2.5 text-xs break-words text-ink">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-500" aria-hidden="true" />
                     <span>{errorMsg}</span>
                   </div>
@@ -315,19 +334,19 @@ export default function AiAssistantPage() {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Suggested Prompts */}
-            <div className="border-t border-line bg-surface-card/60 px-5 py-3 sm:px-7">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            {/* Suggested Prompts (horizontal scroll on mobile, wrap neatly on tablet/desktop) */}
+            <div className="border-t border-line bg-surface-card/60 px-4 py-2.5 sm:px-6 sm:py-3">
+              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                 {t('assistantPage.suggestedLabel')}
               </p>
-              <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+              <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
                 {suggestions.map((prompt) => (
                   <button
                     key={prompt}
                     type="button"
                     disabled={loading}
                     onClick={() => sendMessage(prompt)}
-                    className="shrink-0 rounded-full border border-line bg-surface-card px-3.5 py-1.5 text-xs font-medium text-ink whitespace-nowrap transition-colors hover:border-ink disabled:opacity-50 cursor-pointer"
+                    className="shrink-0 rounded-full border border-line bg-surface-card px-3 py-1.5 text-xs font-medium text-ink whitespace-nowrap transition-colors hover:border-ink disabled:opacity-50 cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -335,27 +354,29 @@ export default function AiAssistantPage() {
               </div>
             </div>
 
-            {/* Chat Input Form */}
+            {/* Chat Input Form (Enter to send, Shift+Enter for newline) */}
             <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-2.5 border-t border-line bg-surface-card p-4 sm:px-7"
+              className="flex items-end gap-2 border-t border-line bg-surface-card p-3 sm:gap-2.5 sm:px-6 sm:py-4"
             >
-              <input
-                type="text"
+              <textarea
+                ref={textareaRef}
+                rows={1}
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={handleInputChange}
+                onKeyDown={handleKeyDown}
                 placeholder={t('assistantPage.inputPlaceholder')}
                 aria-label={t('assistantPage.inputPlaceholder')}
                 maxLength={1000}
                 disabled={loading}
-                className="min-w-0 flex-1 rounded-full border border-line bg-surface-secondary px-4 py-2.5 text-sm text-ink placeholder:text-silver focus:border-ink focus:bg-surface-card focus:outline-none disabled:opacity-60"
+                className="min-w-0 flex-1 resize-none rounded-2xl border border-line bg-surface-secondary px-4 py-2.5 text-sm leading-5 text-ink placeholder:text-silver focus:border-ink focus:bg-surface-card focus:outline-none disabled:opacity-60"
               />
               <Button
                 type="submit"
                 variant="primary"
                 size="md"
                 disabled={loading || !input.trim()}
-                className="shrink-0"
+                className="h-10 shrink-0 px-4 sm:px-5"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span className="hidden sm:inline">{t('assistantPage.send')}</span>

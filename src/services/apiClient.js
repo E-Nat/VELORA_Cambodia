@@ -1,12 +1,14 @@
 /**
  * Backend API Integration Layer.
- * Uses relative /api paths (proxied by Vite dev/preview to http://localhost:4000)
- * unless VITE_API_BASE_URL is explicitly provided.
+ * Targets the Express backend directly (http://localhost:4000 by default,
+ * or VITE_API_BASE_URL when configured).
  */
 
-const EXPLICIT_BASE = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || '';
-const API_V1_BASE = EXPLICIT_BASE || '/api/v1';
-const API_ORIGIN = EXPLICIT_BASE ? EXPLICIT_BASE.replace(/\/api\/v1$/, '') : '';
+const API_V1_BASE =
+  import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') ||
+  'http://localhost:4000/api/v1';
+
+const API_ORIGIN = API_V1_BASE.replace(/\/api\/v1$/, '');
 
 async function requestUrl(url, options = {}) {
   let response;
@@ -20,7 +22,7 @@ async function requestUrl(url, options = {}) {
     });
   } catch {
     const error = new Error(
-      'Unable to reach the VELORA backend server (port 4000). Please start the backend with: cd backend && npm run dev'
+      `Unable to reach the VELORA backend server at ${API_ORIGIN}. Please start the backend (cd backend && npm run dev).`
     );
     error.status = 0;
     error.code = 'NETWORK_UNREACHABLE';
@@ -31,10 +33,7 @@ async function requestUrl(url, options = {}) {
 
   if (!response.ok) {
     const message =
-      payload?.error?.message ||
-      (response.status === 502 || response.status === 504
-        ? 'Backend server on port 4000 is not responding. Ensure cd backend && npm run dev is running.'
-        : `Request failed with status ${response.status}`);
+      payload?.error?.message || `Request failed with status ${response.status}`;
     const error = new Error(message);
     error.status = response.status;
     error.code = payload?.error?.code || 'API_ERROR';
