@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-main: #FFFFFF;
+  --bg-secondary: #F5F5F5;
+  --bg-card: #FFFFFF;
+  --text-primary: #101114;
+  --text-secondary: #454951;
+  --border-default: #E5E7EB;
+  --accent-silver: #AEB3BC;
+  --btn-primary-bg: #101114;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #23252B;
+}
+
+.dark {
+  --bg-main: #101114;
+  --bg-secondary: #191B20;
+  --bg-card: #202228;
+  --text-primary: #FFFFFF;
+  --text-secondary: #AEB3BC;
+  --border-default: #343740;
+  --accent-silver: #AEB3BC;
+  --btn-primary-bg: #FFFFFF;
+  --btn-primary-text: #101114;
+  --btn-primary-hover: #E5E7EB;
+}
+
+@theme inline {
+  --color-obsidian: #101114;
+  --color-obsidian-hover: #23252B;
+  --color-white: #FFFFFF;
+  --color-silver: #AEB3BC;
+  --color-graphite: #454951;
+  --color-light-grey: #F5F5F5;
+  --color-border-grey: #E5E7EB;
+
+  --color-surface: var(--bg-main);
+  --color-surface-secondary: var(--bg-secondary);
+  --color-surface-card: var(--bg-card);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-line: var(--border-default);
+  --color-btn-primary: var(--btn-primary-bg);
+  --color-btn-primary-ink: var(--btn-primary-text);
+  --color-btn-primary-hover: var(--btn-primary-hover);
+
+  --font-sans: "Inter", "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+  --font-khmer: "Kantumruy Pro", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html[lang="km"] body {
+    font-family: var(--font-khmer);
+    line-height: 1.75;
+  }
+
+  html[lang="km"] h1,
+  html[lang="km"] h2,
+  html[lang="km"] h3 {
+    font-family: var(--font-khmer);
+    line-height: 1.4;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+  }
+}
+
+/* Minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-silver);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Hide scrollbars on horizontal category strip while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

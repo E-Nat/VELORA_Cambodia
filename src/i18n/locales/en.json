@@ -1,0 +1,367 @@
+{
+  "brand": {
+    "name": "VELORA",
+    "fullTitle": "VELORA – AI Smart Shopping Assistant",
+    "tagline": "Shop Smarter. Live Better.",
+    "country": "Cambodia"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "shop": "Shop",
+    "categories": "Categories",
+    "contact": "Contact Us",
+    "cart": "Cart",
+    "trackOrder": "Track Order",
+    "aiAssistant": "AI Assistant",
+    "signIn": "Sign In",
+    "shopNow": "Shop Now",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Search electronics, fashion, beauty, home, sports...",
+    "searchButton": "Search",
+    "searchNoResults": "No matching demonstration products found.",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "tooltip": "Theme: {{mode}} — Click to switch"
+  },
+  "hero": {
+    "eyebrow": "VELORA • AI Smart Shopping Assistant",
+    "headlineStart": "Discover ",
+    "headlineAccent": "smarter",
+    "headlineEnd": " ways to shop with VELORA.",
+    "title": "Discover smarter ways to shop with VELORA.",
+    "subtitle": "Explore products you love, compare your options, and discover smarter recommendations with AI-powered shopping.",
+    "primaryCta": "Explore Collection",
+    "secondaryCta": "Discover AI Shopping",
+    "stat1Label": "Currency",
+    "stat1Value": "USD ($)",
+    "stat2Label": "Local Payments",
+    "stat2Value": "ABA · ACLEDA · Bakong",
+    "stat3Label": "Catalog Status",
+    "stat3Value": "Demo Preview"
+  },
+  "categories": {
+    "eyebrow": "Collections",
+    "title": "Shop by Category",
+    "subtitle": "Browse our five core retail categories, structured for fast filtering, side-by-side comparison, and budget-aware discovery.",
+    "explore": "Explore",
+    "items": {
+      "electronics": {
+        "name": "Electronics & Gadgets",
+        "description": "Audio, accessories, and everyday smart devices with structured specifications."
+      },
+      "fashion": {
+        "name": "Fashion",
+        "description": "Modern apparel, bags, and everyday essentials across clean size and style variants."
+      },
+      "beauty": {
+        "name": "Beauty & Personal Care",
+        "description": "Skincare and daily personal care items with transparent product details."
+      },
+      "home": {
+        "name": "Home & Living",
+        "description": "Thoughtful lighting, organization, and practical pieces for modern living spaces."
+      },
+      "sports": {
+        "name": "Sports & Lifestyle",
+        "description": "Active gear, hydration, and daily movement essentials for every routine."
+      }
+    }
+  },
+  "featured": {
+    "eyebrow": "Featured Selection",
+    "title": "Demonstration Product Showcase",
+    "subtitle": "Preview our multi-category retail layout. All items and USD prices below are demonstration placeholders until verified inventory is connected.",
+    "sampleBadge": "Demo Product",
+    "viewAll": "View Full Shop",
+    "addToCart": "Add to Cart",
+    "added": "Added",
+    "viewDetails": "View Product",
+    "demoRatingLabel": "Demo"
+  },
+  "aiIntro": {
+    "eyebrow": "AI Shopping Assistant",
+    "title": "Shopping smarter starts here.",
+    "description": "Find the right products, compare your options, and discover recommendations that fit your needs and budget.",
+    "cta": "Discover AI Shopping",
+    "secondaryCta": "Explore Catalog",
+    "previewBadge": "Powered by Google Gemini",
+    "cardTitle": "Budget-Aware Product Discovery",
+    "cardBudgetLabel": "Target Budget",
+    "cardBudgetValue": "$20 – $50 USD",
+    "cardStatus": "Ask in English or Khmer — recommendations are strictly grounded in the VELORA catalog.",
+    "point1": "Grounded strictly in verified database prices and specifications",
+    "point2": "Filters across all 5 categories within your USD budget",
+    "point3": "Side-by-side spec comparison without fabricated claims"
+  },
+  "aboutPreview": {
+    "eyebrow": "About VELORA",
+    "title": "AI-Assisted Shopping Grounded in Real Data.",
+    "paragraph1": "VELORA is being built as an AI-powered retail platform for Cambodia—helping shoppers discover products across Electronics, Fashion, Beauty, Home, and Sports within their exact USD budget.",
+    "paragraph2": "Our recommendation architecture is designed to query verified database specifications and live pricing only, so customers get accurate comparisons without invented claims.",
+    "cta": "Learn More",
+    "placeholderNote": "Company background, verified merchant details, and live AI recommendations will be connected in upcoming phases."
+  },
+  "quality": {
+    "eyebrow": "Platform Principles",
+    "title": "Designed for Smart Discovery",
+    "subtitle": "Four foundational pillars guiding VELORA's multi-category catalog and upcoming AI shopping assistant.",
+    "items": {
+      "formulation": {
+        "title": "Verified Catalog Data",
+        "description": "AI recommendations will reference real PostgreSQL specifications and pricing—never fabricated details."
+      },
+      "transparency": {
+        "title": "Budget-First Matching",
+        "description": "Filter and discover options that respect your target USD budget across all five categories."
+      },
+      "local": {
+        "title": "Built for Cambodia",
+        "description": "Full English and Khmer interface, transparent USD pricing, and ABA, ACLEDA, and Bakong readiness."
+      },
+      "care": {
+        "title": "Guest & Account Checkout",
+        "description": "Shop seamlessly as a guest or signed-in customer with clear order tracking."
+      }
+    }
+  },
+  "news": {
+    "eyebrow": "Platform Updates",
+    "title": "News & Architecture",
+    "subtitle": "Demonstration updates highlighting VELORA's multi-category catalog and AI shopping roadmap.",
+    "sampleTag": "Demo Update",
+    "readMore": "Read More"
+  },
+  "benefits": {
+    "eyebrow": "Shopping Experience",
+    "title": "Built for Modern Cambodian Retail",
+    "items": {
+      "delivery": {
+        "title": "Cambodia Delivery",
+        "description": "Structured delivery zones across Phnom Penh and major provinces."
+      },
+      "payments": {
+        "title": "ABA, ACLEDA & Bakong",
+        "description": "Prepared for trusted Cambodian USD payment methods at checkout."
+      },
+      "tracking": {
+        "title": "Smart Comparisons",
+        "description": "Clear product specifications and budget filtering across categories."
+      },
+      "bilingual": {
+        "title": "Bilingual Experience",
+        "description": "Seamless English and Khmer switching with preference persistence."
+      }
+    }
+  },
+  "newsletter": {
+    "eyebrow": "Stay Connected",
+    "title": "Follow VELORA Launch Updates",
+    "subtitle": "Leave your email to receive updates as verified retail categories and our AI shopping assistant go live.",
+    "emailPlaceholder": "Enter your email address",
+    "subscribe": "Subscribe",
+    "contactCta": "Contact Our Team",
+    "successMessage": "Thank you for subscribing. Your email has been noted for VELORA updates (preview mode).",
+    "privacyNote": "We respect your inbox. No spam, ever."
+  },
+  "footer": {
+    "description": "VELORA – AI Smart Shopping Assistant. Shop Smarter. Live Better. Built for multi-category retail in Cambodia.",
+    "quickLinks": "Navigation",
+    "customerCare": "Customer Care",
+    "paymentsTitle": "Supported Payments (USD)",
+    "paymentsNote": "Payment gateway integration (ABA, ACLEDA, Bakong) will be implemented in a later phase.",
+    "copyright": "VELORA. All rights reserved.",
+    "sampleNotice": "Development Preview — Demonstration Retail Data"
+  },
+  "placeholder": {
+    "comingSoon": "Upcoming Phase",
+    "description": "This page is scheduled for an upcoming development phase. Navigation and cart state are ready.",
+    "backHome": "Back to Homepage"
+  },
+  "aboutPage": {
+    "eyebrow": "About VELORA",
+    "title": "An AI Smart Shopping Assistant Built for Cambodia.",
+    "intro": "VELORA brings together five everyday retail categories in a minimal, bilingual storefront designed for transparent USD pricing and budget-based discovery.",
+    "noticeTitle": "Demonstration Content Notice",
+    "noticeBody": "Official company details, supplier partnerships, and verified inventory counts will be added once supplied. No unverified claims are displayed.",
+    "missionTitle": "Our Direction",
+    "missionBody": "We aim to simplify online shopping in Cambodia by combining structured product specifications, honest budget filtering, and AI recommendations strictly grounded in real database records.",
+    "valuesEyebrow": "Platform Pillars",
+    "valuesTitle": "What Guides VELORA",
+    "values": {
+      "clarity": {
+        "title": "Data-Grounded AI",
+        "description": "Recommendations will only use verified product prices, specifications, and stock from the database."
+      },
+      "care": {
+        "title": "Budget Respect",
+        "description": "Discover the best options within your chosen USD range without upsell clutter."
+      },
+      "cambodia": {
+        "title": "Cambodian Convenience",
+        "description": "English and Khmer interface, USD pricing, and upcoming ABA, ACLEDA, and Bakong checkout."
+      }
+    },
+    "ctaTitle": "Explore Demonstration Products",
+    "ctaButton": "Visit Shop"
+  },
+  "shopPage": {
+    "eyebrow": "VELORA Catalog",
+    "title": "Discover Products",
+    "subtitle": "Browse demonstration products across our five retail categories. Filter by category, search by name, or narrow by USD budget.",
+    "allCategories": "All Categories",
+    "categoriesHeading": "Categories",
+    "priceHeading": "Price Range (USD)",
+    "minPrice": "Min ($)",
+    "maxPrice": "Max ($)",
+    "sortLabel": "Sort by",
+    "sortOptions": {
+      "featured": "Featured",
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low",
+      "alpha": "Name: A to Z"
+    },
+    "filtersButton": "Filters",
+    "applyFilters": "Apply Filters",
+    "closeFilters": "Close filters",
+    "clearAll": "Clear All Filters",
+    "searchPlaceholder": "Search demonstration products...",
+    "aiBannerTitle": "Not sure what to choose? Ask VELORA AI",
+    "aiBannerBody": "Get personalized, budget-aware recommendations and product comparisons powered by Google Gemini in English or Khmer.",
+    "aiBannerCta": "Ask VELORA AI",
+    "showingCount": "Showing {{count}} demonstration products",
+    "emptyTitle": "No matching products",
+    "emptyDescription": "Try adjusting your price range, selecting another category, or clearing your search query.",
+    "resetFilters": "Clear All Filters"
+  },
+  "productDetail": {
+    "backToShop": "Back to Shop",
+    "notFoundTitle": "Product Not Found",
+    "notFoundDescription": "The requested demonstration product could not be found.",
+    "specLabel": "Key Spec",
+    "specsHeading": "Specifications (Demo)",
+    "variantLabel": "Select Option",
+    "categoryLabel": "Category",
+    "currencyNote": "Price in USD • Demonstration placeholder",
+    "quantityLabel": "Quantity",
+    "addToCart": "Add to Cart",
+    "addedToCart": "Added to Cart",
+    "viewCart": "View Cart",
+    "highlightsTitle": "Product Highlights & AI Readiness (Demo)",
+    "disclaimer": "Demonstration product entry for frontend development. Official specifications, supplier details, and live stock will be loaded from PostgreSQL.",
+    "relatedTitle": "More Demonstration Products"
+  },
+  "cart": {
+    "eyebrow": "Your Bag",
+    "title": "Shopping Cart",
+    "emptyTitle": "Your cart is currently empty",
+    "emptyDescription": "Explore our multi-category retail catalog to add demonstration items to your cart.",
+    "continueShopping": "Browse Shop",
+    "itemPrice": "Unit Price",
+    "lineTotal": "Total",
+    "decreaseQty": "Decrease quantity",
+    "increaseQty": "Increase quantity",
+    "removeItem": "Remove item",
+    "clearCart": "Clear Cart",
+    "summaryTitle": "Order Summary",
+    "itemsCount": "Items",
+    "subtotal": "Subtotal (USD)",
+    "deliveryLabel": "Delivery",
+    "deliveryNote": "Calculated at checkout (Upcoming Phase)",
+    "checkoutNote": "Demo checkout supports ABA, ACLEDA, and Bakong selection without real payment processing. Cart items are saved locally in your browser.",
+    "proceedCheckout": "Proceed to Checkout"
+  },
+  "checkout": {
+    "backToCart": "Back to Cart",
+    "eyebrow": "Demo Checkout",
+    "title": "Checkout",
+    "subtitle": "Enter your delivery information and select a demonstration payment option. No real payment is processed.",
+    "emptyCartNote": "Add demonstration products to your cart before checking out.",
+    "customerSection": "Customer Information",
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "Sokha Chan",
+    "phoneLabel": "Phone Number",
+    "emailLabel": "Email Address (Optional)",
+    "deliverySection": "Delivery Address",
+    "zoneLabel": "Delivery Zone (Demo Fee)",
+    "addressLabel": "Street / Sangkat / Khan",
+    "addressPlaceholder": "House #, Street, Sangkat, Khan, City",
+    "paymentSection": "Payment Method (Demo Options)",
+    "demoModeTag": "Demo Mode",
+    "demoBadge": "Demo Order Confirmed",
+    "paymentDisclaimer": "Demo Payment Selection Only: No real ABA, ACLEDA, or Bakong transaction is processed. Real merchant API verification will be connected in a later phase.",
+    "deliveryFeeLabel": "Delivery Fee (Demo)",
+    "freeDelivery": "Free",
+    "totalLabel": "Total (USD)",
+    "placeOrderCta": "Place Demo Order",
+    "confirmationTitle": "Thank You — Demo Order Recorded",
+    "confirmationSubtitle": "Your demonstration order has been saved locally in your browser. No real payment or shipment has been triggered.",
+    "orderNumberLabel": "Demo Order Number",
+    "paymentLabel": "Selected Method",
+    "customerLabel": "Customer",
+    "trackOrderCta": "View in Track Order",
+    "errors": {
+      "fullName": "Please enter your full name.",
+      "phone": "Please enter a valid phone number.",
+      "address": "Please enter your delivery address."
+    }
+  },
+  "assistantPage": {
+    "demoBadge": "Powered by Google Gemini • Grounded in VELORA Catalog",
+    "eyebrow": "VELORA AI Assistant",
+    "title": "AI Smart Shopping Assistant",
+    "subtitle": "Ask naturally in English or Khmer. VELORA AI searches our verified catalog, respects your USD budget, and compares products without inventing prices or specs.",
+    "welcomeMessage": "Hello! I am VELORA, your AI shopping assistant. Tell me what you are looking for, your USD budget, or ask me to compare products in English or Khmer.",
+    "inputPlaceholder": "What are you looking for today?",
+    "send": "Send",
+    "thinking": "VELORA AI is thinking...",
+    "clearChat": "Clear Conversation",
+    "retry": "Retry",
+    "suggestedLabel": "Suggested questions",
+    "errorFallback": "Unable to reach the Gemini AI service. Ensure the backend server is running and GEMINI_API_KEY is configured in backend/.env.",
+    "viewProduct": "View Product",
+    "addToCart": "Add to Cart",
+    "added": "Added"
+  },
+  "trackOrder": {
+    "eyebrow": "Order Lookup",
+    "title": "Track Demo Order",
+    "subtitle": "Look up demonstration orders placed in this browser.",
+    "recentLabel": "Recent:",
+    "emptyPrompt": "Enter a demo order number above or place a demo order at checkout."
+  },
+  "contactPage": {
+    "eyebrow": "Get in Touch",
+    "title": "Contact VELORA",
+    "subtitle": "Questions about our multi-category storefront, vendor onboarding, or AI shopping roadmap? Send us a message below.",
+    "infoTitle": "Contact Information",
+    "locationLabel": "Location",
+    "locationValue": "Phnom Penh, Cambodia",
+    "hoursLabel": "Support Hours",
+    "hoursValue": "Mon – Sat, 8:30 AM – 5:30 PM (Placeholder)",
+    "emailLabel": "Email",
+    "emailValue": "hello@velora.example (Placeholder)",
+    "formTitle": "Send a Message",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Your name",
+    "emailInputLabel": "Email Address",
+    "emailInputPlaceholder": "you@example.com",
+    "topicLabel": "Topic",
+    "topicOptions": {
+      "general": "General Inquiry",
+      "product": "Product & Specification Question",
+      "partnership": "Merchant / Retail Partnership"
+    },
+    "messageLabel": "Message",
+    "messagePlaceholder": "How can VELORA help you?",
+    "submit": "Send Message",
+    "successTitle": "Message Recorded (Preview Mode)",
+    "successBody": "Thank you for reaching out. Backend message delivery will be connected in a later phase."
+  }
+}
