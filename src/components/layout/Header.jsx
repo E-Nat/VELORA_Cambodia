@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { Menu, Search, ShoppingBag, Sparkles, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Container from '../common/Container';
 import LanguageSwitcher from '../common/LanguageSwitcher';
@@ -15,6 +15,7 @@ import { formatUsd } from '../../utils/formatCurrency';
 const CENTER_LINKS = [
   { to: '/', key: 'nav.home', type: 'route' },
   { to: '/shop', key: 'nav.shop', type: 'route' },
+  { to: '/assistant', key: 'nav.aiAssistant', type: 'route', icon: Sparkles },
   { to: '/#categories', key: 'nav.categories', type: 'hash' },
   { to: '/about', key: 'nav.about', type: 'route' },
 ];
@@ -133,7 +134,7 @@ export default function Header() {
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `relative py-1 text-sm font-medium tracking-tight transition-colors ${
+                    `relative inline-flex items-center gap-1.5 py-1 text-sm font-medium tracking-tight transition-colors ${
                       isActive
                         ? 'text-ink font-semibold'
                         : 'text-ink-muted hover:text-ink'
@@ -142,6 +143,9 @@ export default function Header() {
                 >
                   {({ isActive }) => (
                     <>
+                      {item.icon && (
+                        <item.icon className="h-3.5 w-3.5 text-silver" aria-hidden="true" />
+                      )}
                       {t(item.key)}
                       {isActive && (
                         <motion.span
@@ -352,13 +356,14 @@ export default function Header() {
                       to={item.to}
                       onClick={() => setMobileOpen(false)}
                       className={({ isActive }) =>
-                        `rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                        `inline-flex items-center gap-2 rounded-xl px-4 py-3 text-base font-medium transition-colors ${
                           isActive
                             ? 'bg-btn-primary text-btn-primary-ink'
                             : 'text-ink-muted hover:bg-surface-secondary hover:text-ink'
                         }`
                       }
                     >
+                      {item.icon && <item.icon className="h-4 w-4" aria-hidden="true" />}
                       {t(item.key)}
                     </NavLink>
                   )

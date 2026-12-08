@@ -17,7 +17,12 @@ export function createApp() {
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || env.corsOrigins.includes(origin)) {
+        const isLocalDevOrigin =
+          env.nodeEnv !== 'production' &&
+          Boolean(origin) &&
+          /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+
+        if (!origin || env.corsOrigins.includes(origin) || isLocalDevOrigin) {
           return callback(null, true);
         }
         return callback(new Error('Origin not allowed by CORS'));

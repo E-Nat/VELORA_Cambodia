@@ -10,7 +10,12 @@ export default function AiShoppingSection() {
   const { t } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
 
-  const points = [t('aiIntro.point1'), t('aiIntro.point2'), t('aiIntro.point3')];
+  const points = [
+    t('aiIntro.point1'),
+    t('aiIntro.point2'),
+    t('aiIntro.point3'),
+    t('aiIntro.point4'),
+  ];
 
   return (
     <section className="border-t border-line bg-surface-secondary py-20 transition-colors duration-200 lg:py-24">

@@ -86,19 +86,20 @@
     "demoRatingLabel": "Demo"
   },
   "aiIntro": {
-    "eyebrow": "AI Shopping Assistant",
-    "title": "Shopping smarter starts here.",
-    "description": "Find the right products, compare your options, and discover recommendations that fit your needs and budget.",
-    "cta": "Discover AI Shopping",
+    "eyebrow": "Meet VELORA AI",
+    "title": "Your Personal Shopping Intelligence.",
+    "description": "Shop naturally in English or Khmer. VELORA AI finds matching products from our verified catalog, respects your USD budget, and compares options clearly.",
+    "cta": "Start Shopping with AI",
     "secondaryCta": "Explore Catalog",
     "previewBadge": "Powered by Google Gemini",
     "cardTitle": "Budget-Aware Product Discovery",
     "cardBudgetLabel": "Target Budget",
     "cardBudgetValue": "$20 – $50 USD",
     "cardStatus": "Ask in English or Khmer — recommendations are strictly grounded in the VELORA catalog.",
-    "point1": "Grounded strictly in verified database prices and specifications",
-    "point2": "Filters across all 5 categories within your USD budget",
-    "point3": "Side-by-side spec comparison without fabricated claims"
+    "point1": "Smart product recommendations grounded in real catalog data",
+    "point2": "Budget-based shopping across all five retail categories",
+    "point3": "Side-by-side product comparisons without invented specs",
+    "point4": "Bilingual English and Khmer conversational assistance"
   },
   "aboutPreview": {
     "eyebrow": "About VELORA",
